@@ -1,0 +1,286 @@
+<style>
+  .experience-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .experience-header p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: 16px auto 0;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #667eea, #764ba2, #f093fb);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    padding-left: 30px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -47px;
+    top: 8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: 3px solid rgba(15, 15, 25, 0.95);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3);
+    z-index: 2;
+  }
+
+  .experience-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 32px 28px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .experience-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(10px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+    border-color: rgba(102, 126, 234, 0.5);
+  }
+
+  .experience-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .title-icon {
+    font-size: 28px;
+  }
+
+  .experience-role {
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(240, 147, 251, 0.9);
+    margin-bottom: 12px;
+  }
+
+  .experience-date {
+    display: inline-block;
+    background: rgba(102, 126, 234, 0.2);
+    border: 1px solid rgba(102, 126, 234, 0.4);
+    color: rgba(255, 255, 255, 0.9);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .experience-description {
+    margin-top: 16px;
+  }
+
+  .experience-description ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0;
+  }
+
+  .experience-description li {
+    padding: 8px 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .experience-description li::before {
+    content: '✓';
+    color: #27c93f;
+    font-weight: bold;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .certificate-img {
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .certificate-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .certificate-img:hover {
+    border-color: rgba(102, 126, 234, 0.6);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+  }
+
+  .certificate-img:hover img {
+    transform: scale(1.02);
+  }
+
+  .education-section {
+    margin-top: 60px;
+  }
+
+  .education-card {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 32px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .education-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+  }
+
+  .education-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .education-major {
+    font-size: 18px;
+    color: rgba(240, 147, 251, 0.9);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .education-description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  @media (max-width: 768px) {
+    .timeline {
+      padding-left: 30px;
+    }
+
+    .timeline-item {
+      padding-left: 20px;
+    }
+
+    .timeline-item::before {
+      left: -37px;
+    }
+
+    .experience-card:hover {
+      transform: translateX(5px);
+    }
+  }
+</style>
+
+<div class="experience-header">
+  <h2>💼 Experience & Education</h2>
+  <p>
+    Ringkasan pengalaman sebagai fresh graduate, dengan fokus pada proyek, kompetisi,
+    dan pembelajaran yang relevan dalam pengembangan software.
+  </p>
+</div>
+
+<div class="timeline">
+  <!-- Kompetisi -->
+  <div class="timeline-item">
+    <div class="experience-card">
+      <h3 class="experience-title">
+        <span class="title-icon">🏆</span>
+        Lomba Web Development
+      </h3>
+      <div class="experience-role">Backend Developer</div>
+      <span class="experience-date">📅 2025</span>
+
+      <div class="experience-description">
+        <ul>
+          <li>Berperan sebagai backend developer, merancang dan mengimplementasikan endpoint API sesuai kebutuhan studi
+            kasus</li>
+          <li>Mencapai peringkat #12 dari 50 peserta dalam kompetisi tingkat regional</li>
+          <li>Fokus pada reliability, struktur kode yang clean, dan integrasi data yang efisien</li>
+          <li>Implementasi best practices dalam API design dan database optimization</li>
+        </ul>
+      </div>
+
+      <div class="certificate-img">
+        <img src="/images/sertif.jpeg" alt="Sertifikat Lomba Web Development 2025" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="timeline-item">
+    <div class="experience-card">
+      <h3 class="experience-title">
+        <span class="title-icon">💻</span>
+        Proyek Pengembangan Aplikasi
+      </h3>
+      <div class="experience-role">Full Stack Developer</div>
+      <span class="experience-date">📅 2023 - Present</span>
+
+      <div class="experience-description">
+        <ul>
+          <li>Membangun multiple fitur frontend dan backend untuk berbagai kebutuhan proyek</li>
+          <li>Implementasi integrasi database dengan MySQL dan PostgreSQL</li>
+          <li>Pembuatan endpoint API RESTful dengan dokumentasi lengkap</li>
+          <li>Fokus pada struktur kode yang rapi, maintainable, dan well-documented</li>
+          <li>Melakukan pengujian dasar dan debugging untuk memastikan kualitas aplikasi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Education Section -->
+<div class="education-section">
+  <h2 style="margin-bottom: 30px; text-align: center;">🎓 Education</h2>
+
+  <div class="education-card">
+    <h3 class="education-title">
+      <span class="title-icon">🏫</span>
+      SMKN 4 Bogor
+    </h3>
+    <div class="education-major">
+      Pengembangan Perangkat Lunak dan Gim (PPLG)
+    </div>
+    <p class="education-description">
+      Fokus pembelajaran pada dasar-dasar rekayasa perangkat lunak, pengembangan aplikasi web,
+      serta pemahaman alur kerja pengembangan (analisis kebutuhan, perancangan, implementasi, dan pengujian).
+      Terbiasa mengerjakan tugas proyek, berkolaborasi dalam tim, dan mempresentasikan hasil kerja dengan profesional.
+    </p>
+  </div>
+</div>

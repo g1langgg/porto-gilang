@@ -1,0 +1,292 @@
+<style>
+  .about-section {
+    max-width: 900px;
+  }
+
+  .profile-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .profile-image-wrapper {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 30px;
+  }
+
+  .profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(102, 126, 234, 0.5);
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .profile-image:hover {
+    transform: scale(1.05);
+    border-color: rgba(240, 147, 251, 0.7);
+  }
+
+  .intro-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 40px;
+    text-align: center;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .info-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 28px 24px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .info-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  }
+
+  .info-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-icon {
+    font-size: 24px;
+  }
+
+  .info-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .info-card li {
+    padding: 8px 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-card li::before {
+    content: '▹';
+    color: #667eea;
+    font-weight: bold;
+    font-size: 18px;
+  }
+
+  .skills-section {
+    margin-top: 40px;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .skill-badge {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    border: 1px solid rgba(102, 126, 234, 0.4);
+    color: rgba(255, 255, 255, 0.9);
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .skill-badge:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+  }
+
+  .cta-section {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(240, 147, 251, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 50px;
+    backdrop-filter: blur(10px);
+  }
+
+  .cta-section h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 16px 0;
+  }
+
+  .cta-section p {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 24px;
+  }
+
+  .cta-links {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .cta-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  }
+
+  .resume-download {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    border: none !important;
+  }
+
+  .resume-download:hover {
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5) !important;
+  }
+
+  @media (max-width: 768px) {
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-section {
+      padding: 30px 24px;
+    }
+  }
+</style>
+
+<div class="about-section">
+  <div class="profile-header">
+    <div class="profile-image-wrapper">
+      <img src="/images/about.jpeg" alt="Gilang Ramadhan" class="profile-image" />
+    </div>
+    <h2>👨‍💻 About Me</h2>
+  </div>
+
+  <p class="intro-text">
+    <strong>Gilang Ramadhan</strong> — Full Stack Developer dengan fokus pada pengembangan aplikasi web end-to-end.
+    Saya memiliki pengalaman 3 tahun dalam pengembangan web dan aplikasi mobile, terbiasa membangun fitur dari sisi
+    frontend hingga backend, termasuk integrasi database, serta memastikan aplikasi tetap maintainable dan performant.
+  </p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>
+        <span class="card-icon">💻</span>
+        Frontend Development
+      </h3>
+      <ul>
+        <li>HTML5, CSS3, JavaScript</li>
+        <li>React & Modern Frameworks</li>
+        <li>Responsive Design</li>
+        <li>UI/UX Implementation</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>
+        <span class="card-icon">⚙️</span>
+        Backend Development
+      </h3>
+      <ul>
+        <li>Node.js, Python, PHP</li>
+        <li>MySQL, PostgreSQL</li>
+        <li>RESTful APIs</li>
+        <li>Database Design</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>
+        <span class="card-icon">🛠️</span>
+        Tools & Technologies
+      </h3>
+      <ul>
+        <li>Git Version Control</li>
+        <li>Docker Containers</li>
+        <li>AWS Cloud Platform</li>
+        <li>React Native Mobile</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="skills-section">
+    <h2>🚀 Tech Stack</h2>
+    <div class="skills-grid">
+      <span class="skill-badge">HTML5</span>
+      <span class="skill-badge">CSS3</span>
+      <span class="skill-badge">JavaScript</span>
+      <span class="skill-badge">React</span>
+      <span class="skill-badge">Node.js</span>
+      <span class="skill-badge">Python</span>
+      <span class="skill-badge">PHP</span>
+      <span class="skill-badge">MySQL</span>
+      <span class="skill-badge">PostgreSQL</span>
+      <span class="skill-badge">Git</span>
+      <span class="skill-badge">Docker</span>
+      <span class="skill-badge">AWS</span>
+      <span class="skill-badge">React Native</span>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h3>🎯 What I'm Looking For</h3>
+    <p>
+      Saya terbuka untuk posisi Full Stack Developer / Software Engineer.<br />
+      Terbuka untuk full-time atau freelance opportunities.
+    </p>
+    <div class="cta-links">
+      <a href="resume-el.pdf" target="_blank" rel="noopener noreferrer" class="cta-link resume-download">
+        📄 Download Resume
+      </a>
+      <a href="https://github.com/g1langgg" target="_blank" rel="noopener noreferrer" class="cta-link">
+        👨‍💻 GitHub
+      </a>
+      <a href="https://www.instagram.com/g1langgg_" target="_blank" rel="noopener noreferrer" class="cta-link">
+        📸 Instagram
+      </a>
+    </div>
+  </div>
+</div>

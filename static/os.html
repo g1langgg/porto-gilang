@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gilang Ramadhan - Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gradientShift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% center;
+      }
+
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    body {
+      font-size: 16px;
+      padding: 20px;
+    }
+
+    .window {
+      width: 100%;
+      max-width: 1400px;
+      height: calc(100% - 40px);
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+      backdrop-filter: blur(10px);
+      background: rgba(20, 20, 30, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      animation: fadeInUp 0.8s ease-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    .window::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(102, 126, 234, 0.1) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 2;
+      transition: background 0.1s ease;
+    }
+
+    .titlebar {
+      height: 50px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .titlebar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    .titlebar::after {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      background: #ff5f56;
+      border-radius: 50%;
+      box-shadow:
+        18px 0 0 #ffbd2e,
+        36px 0 0 #27c93f;
+    }
+
+    .content {
+      height: calc(100% - 50px);
+      background: rgba(15, 15, 25, 0.95);
+      display: flex;
+      position: relative;
+    }
+
+    .sidebar {
+      width: 300px;
+      padding: 40px 30px;
+      background: linear-gradient(180deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: radial-gradient(circle at top center, rgba(102, 126, 234, 0.3), transparent);
+      pointer-events: none;
+    }
+
+    .brand {
+      margin-bottom: 40px;
+      animation: fadeInUp 1s ease-out 0.2s both;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand .name {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .brand .subtitle {
+      font-size: 16px;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 30px;
+      font-size: 16px;
+    }
+
+    .nav a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      cursor: pointer;
+      padding: 14px 20px;
+      border-radius: 12px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    .nav a:nth-child(1) {
+      animation-delay: 0.3s;
+    }
+
+    .nav a:nth-child(2) {
+      animation-delay: 0.4s;
+    }
+
+    .nav a:nth-child(3) {
+      animation-delay: 0.5s;
+    }
+
+    .nav a:nth-child(4) {
+      animation-delay: 0.6s;
+    }
+
+    .nav a:nth-child(5) {
+      animation-delay: 0.7s;
+    }
+
+    .nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(240, 147, 251, 0.2));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 12px;
+    }
+
+    .nav a:hover {
+      color: #fff;
+      transform: translateX(12px);
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav a:hover::before {
+      opacity: 1;
+    }
+
+    .nav a.active {
+      color: #fff;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      box-shadow:
+        0 8px 25px rgba(102, 126, 234, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    }
+
+    .nav a.active::before {
+      opacity: 0;
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px 50px;
+      overflow-y: auto;
+      background: rgba(15, 15, 25, 0.5);
+    }
+
+    .main::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .main::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .main::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 10px;
+    }
+
+    .main::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #764ba2, #f093fb);
+    }
+
+    .page {
+      animation: pageEntry 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    @keyframes pageEntry {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+        filter: blur(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .page h2 {
+      margin: 0 0 20px 0;
+      font-size: 42px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .page p {
+      margin: 0 0 16px 0;
+      font-size: 17px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 400;
+    }
+
+    .page a {
+      color: #f093fb;
+      text-decoration: none;
+      position: relative;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .page a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #667eea, #f093fb);
+      transition: width 0.3s ease;
+    }
+
+    .page a:hover {
+      color: #667eea;
+    }
+
+    .page a:hover::after {
+      width: 100%;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 500;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      .window {
+        height: calc(100% - 20px);
+        border-radius: 15px;
+      }
+
+      .sidebar {
+        width: 250px;
+        padding: 30px 20px;
+      }
+
+      .main {
+        padding: 30px 25px;
+      }
+
+      .page h2 {
+        font-size: 32px;
+      }
+
+      .brand .name {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 20px;
+      }
+
+      .main {
+        padding: 20px;
+      }
+
+      .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .nav a {
+        flex: 1;
+        min-width: calc(50% - 4px);
+        padding: 12px 16px;
+        font-size: 14px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body tabindex="0">
+  <!-- Particles Background -->
+  <canvas id="particles"></canvas>
+
+  <div class="window">
+    <div class="titlebar">
+      <span style="margin-left: auto;">Gilang Ramadhan - Showcase</span>
+    </div>
+    <div class="content">
+      <div class="sidebar">
+        <div class="brand">
+          <p class="name">Gilang Ramadhan</p>
+          <div class="subtitle">Software Engineer</div>
+        </div>
+        <div class="nav" id="nav">
+          <a href="#home" data-page="home">HOME</a>
+          <a href="#about" data-page="about">ABOUT</a>
+          <a href="#experience" data-page="experience">EXPERIENCE</a>
+          <a href="#projects" data-page="projects">PROJECTS</a>
+          <a href="#contact" data-page="contact">CONTACT</a>
+        </div>
+      </div>
+      <div class="main">
+        <div class="page" id="page"></div>
+      </div>
+    </div>
+    <div class="footer"></div>
+  </div>
+  <script>
+    // Particles Animation
+    (function () {
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const particleCount = 80;
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 3 + 1;
+          this.speedX = Math.random() * 0.5 - 0.25;
+          this.speedY = Math.random() * 0.5 - 0.25;
+          this.opacity = Math.random() * 0.5 + 0.2;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+
+          if (this.x > canvas.width) this.x = 0;
+          if (this.x < 0) this.x = canvas.width;
+          if (this.y > canvas.height) this.y = 0;
+          if (this.y < 0) this.y = canvas.height;
+        }
+
+        draw() {
+          ctx.fillStyle = `rgba(102, 126, 234, ${this.opacity})`;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function init() {
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+
+          // Connect particles
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 100) {
+              ctx.strokeStyle = `rgba(102, 126, 234, ${0.2 * (1 - distance / 100)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      init();
+      animate();
+
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+
+      // Mouse Spotlight Logic
+      const win = document.querySelector('.window');
+      document.addEventListener('mousemove', (e) => {
+        const rect = win.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        win.style.setProperty('--x', `${x}px`);
+        win.style.setProperty('--y', `${y}px`);
+      });
+    })();
+
+    // Main App Logic
+    (function () {
+      const body = document.body;
+
+      const pageEl = document.getElementById('page');
+      const allowedPages = new Set(['home', 'about', 'experience', 'projects', 'contact']);
+
+      const loadPage = async (page) => {
+        if (!pageEl || !allowedPages.has(page)) return;
+
+        try {
+          // Add exit animation
+          pageEl.style.opacity = '0';
+          pageEl.style.transform = 'translateY(10px)';
+
+          const res = await fetch(`/pages/${page}.html`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`Failed to load page: ${page}`);
+          const html = await res.text();
+
+          setTimeout(() => {
+            pageEl.innerHTML = html;
+            pageEl.style.animation = 'none';
+            void pageEl.offsetWidth; // Trigger reflow
+            pageEl.style.animation = null;
+            pageEl.style.opacity = '1';
+            pageEl.style.transform = 'translateY(0)';
+          }, 150);
+        } catch (e) {
+          pageEl.innerHTML = `<h2>Error</h2><p>Gagal load halaman: ${page}</p>`;
+        }
+      };
+
+      const navLinks = document.querySelectorAll('.nav a[data-page]');
+      navLinks.forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const page = a.getAttribute('data-page');
+          if (page) {
+            setActiveNav(page);
+            loadPage(page);
+            window.location.hash = page;
+          }
+          body.focus();
+        });
+      });
+
+      const setActiveNav = (page) => {
+        navLinks.forEach((a) => {
+          const p = a.getAttribute('data-page');
+          a.classList.toggle('active', p === page);
+        });
+      };
+
+      const hash = (window.location.hash || '').replace('#', '');
+      const initialPage = allowedPages.has(hash) ? hash : 'home';
+      setActiveNav(initialPage);
+      loadPage(initialPage);
+
+      const post = (payload) => {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(payload, '*');
+        }
+      };
+
+      const getCoords = (event) => {
+        const rect = document.documentElement.getBoundingClientRect();
+        return {
+          clientX: event.clientX - rect.left,
+          clientY: event.clientY - rect.top,
+        };
+      };
+
+      document.addEventListener('mousemove', (event) => {
+        const { clientX, clientY } = getCoords(event);
+        post({ type: 'mousemove', clientX, clientY });
+      });
+
+      document.addEventListener('mousedown', () => {
+        post({ type: 'mousedown' });
+      });
+
+      document.addEventListener('mouseup', () => {
+        post({ type: 'mouseup' });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        post({ type: 'keydown', key: event.key });
+      });
+
+      document.addEventListener('keyup', (event) => {
+        post({ type: 'keyup', key: event.key });
+      });
+    })();
+  </script>
+</body>
+
+</html>
